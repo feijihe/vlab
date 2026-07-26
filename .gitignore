@@ -1,0 +1,10 @@
+node_modules
+dist
+*.local
+coverage
+docs/.vitepress/dist
+docs/.vitepress/cache
+.vite
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,14 @@
+{
+  "ignorePatterns": [
+    "dist",
+    "node_modules",
+    "docs/.vitepress/cache",
+    "coverage"
+  ],
+  "rules": {
+    "no-unused-vars": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "eqeqeq": "error"
+  }
+}
