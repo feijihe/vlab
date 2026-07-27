@@ -33,13 +33,13 @@ const containerStyle = computed(() => {
 </script>
 
 <template>
-  <div class="layout" :style="containerStyle">
+  <div class="vlab-layout" :style="containerStyle">
     <slot />
   </div>
 </template>
 
-<style scoped>
-.layout {
+<style>
+.vlab-layout {
   position: relative;
   width: 100%;
   min-height: 100px;

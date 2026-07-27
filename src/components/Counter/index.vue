@@ -9,28 +9,28 @@ const { count, inc, dec } = useCounter(props.initial ?? 0);
 </script>
 
 <template>
-  <div class="counter">
-    <span class="counter__value">{{ count }}</span>
-    <button class="counter__btn" @click="dec">-</button>
-    <button class="counter__btn" @click="inc">+</button>
+  <div class="vlab-counter">
+    <span class="vlab-counter__value">{{ count }}</span>
+    <button class="vlab-counter__btn" @click="dec">-</button>
+    <button class="vlab-counter__btn" @click="inc">+</button>
   </div>
 </template>
 
-<style scoped>
-.counter {
+<style>
+.vlab-counter {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.counter__value {
+.vlab-counter__value {
   font-size: 20px;
   font-weight: 600;
   min-width: 40px;
   text-align: center;
 }
 
-.counter__btn {
+.vlab-counter__btn {
   width: 32px;
   height: 32px;
   border: 1px solid #d9d9d9;
@@ -46,7 +46,7 @@ const { count, inc, dec } = useCounter(props.initial ?? 0);
     color 0.2s;
 }
 
-.counter__btn:hover {
+.vlab-counter__btn:hover {
   border-color: #1677ff;
   color: #1677ff;
 }

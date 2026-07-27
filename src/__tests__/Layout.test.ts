@@ -5,7 +5,7 @@ import { Layout, LayoutItem } from '@/components'
 describe('Layout', () => {
   it('renders as a container', () => {
     const wrapper = mount(Layout)
-    expect(wrapper.find('.layout').exists()).toBe(true)
+    expect(wrapper.find('.vlab-layout').exists()).toBe(true)
   })
 
   it('renders slot content', () => {
@@ -19,13 +19,13 @@ describe('Layout', () => {
     const wrapper = mount(Layout, {
       props: { width: 800 },
     })
-    const el = wrapper.find('.layout').element as HTMLElement
+    const el = wrapper.find('.vlab-layout').element as HTMLElement
     expect(el.style.width).toBe('800px')
   })
 
   it('uses 100% width by default', () => {
     const wrapper = mount(Layout)
-    const el = wrapper.find('.layout').element as HTMLElement
+    const el = wrapper.find('.vlab-layout').element as HTMLElement
     expect(el.style.width).toBe('')
   })
 })
@@ -44,38 +44,38 @@ describe('LayoutItem', () => {
     const wrapper = mount(LayoutItem, {
       props: { w: 30, h: 40, x: 10, y: 20 },
     })
-    const el = wrapper.find('.layout-item').element as HTMLElement
-    expect(el.style.left).toBe('10%')
-    expect(el.style.top).toBe('20%')
-    expect(el.style.width).toBe('30%')
-    expect(el.style.height).toBe('40%')
+    const el = wrapper.find('.vlab-layout-item').element as HTMLElement
+    expect(el.style.left).toBe('10px')
+    expect(el.style.top).toBe('20px')
+    expect(el.style.width).toBe('30px')
+    expect(el.style.height).toBe('40px')
   })
 
   it('has static class when static prop is true', () => {
     const wrapper = mount(LayoutItem, {
       props: { w: 50, h: 50, x: 0, y: 0, static: true },
     })
-    expect(wrapper.find('.layout-item--static').exists()).toBe(true)
+    expect(wrapper.find('.vlab-layout-item--static').exists()).toBe(true)
   })
 
   it('shows resize handle when resizable', () => {
     const wrapper = mount(LayoutItem, {
-      props: { w: 50, h: 50, x: 0, y: 0, resizable: true },
+      props: { w: 50, h: 50, x: 0, y: 0 },
     })
-    expect(wrapper.find('.layout-item__resize-handle').exists()).toBe(true)
+    expect(wrapper.find('.vlab-layout-item__resize-handle').exists()).toBe(true)
   })
 
   it('hides resize handle when resizable is false', () => {
     const wrapper = mount(LayoutItem, {
       props: { w: 50, h: 50, x: 0, y: 0, resizable: false },
     })
-    expect(wrapper.find('.layout-item__resize-handle').exists()).toBe(false)
+    expect(wrapper.find('.vlab-layout-item__resize-handle').exists()).toBe(false)
   })
 
   it('hides resize handle when static', () => {
     const wrapper = mount(LayoutItem, {
       props: { w: 50, h: 50, x: 0, y: 0, static: true },
     })
-    expect(wrapper.find('.layout-item__resize-handle').exists()).toBe(false)
+    expect(wrapper.find('.vlab-layout-item__resize-handle').exists()).toBe(false)
   })
 })

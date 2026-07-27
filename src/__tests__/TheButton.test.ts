@@ -12,14 +12,14 @@ describe("TheButton", () => {
 
   it("has primary variant class by default", () => {
     const wrapper = mount(TheButton);
-    expect(wrapper.classes()).toContain("the-button--primary");
+    expect(wrapper.classes()).toContain("vlab-the-button--primary");
   });
 
   it("applies variant class", () => {
     const wrapper = mount(TheButton, {
       props: { variant: "danger" },
     });
-    expect(wrapper.classes()).toContain("the-button--danger");
+    expect(wrapper.classes()).toContain("vlab-the-button--danger");
   });
 
   it("disables button when disabled prop is true", () => {

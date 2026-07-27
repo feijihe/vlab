@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = withDefaults(
   defineProps<{
@@ -14,6 +14,8 @@ const props = withDefaults(
     static?: boolean
     draggable?: boolean
     resizable?: boolean
+    dragAxis?: 'both' | 'x' | 'y'
+    resizeAxis?: 'both' | 'x' | 'y'
   }>(),
   {
     minW: 0,
@@ -23,6 +25,8 @@ const props = withDefaults(
     static: false,
     draggable: true,
     resizable: true,
+    dragAxis: 'both',
+    resizeAxis: 'both',
   },
 )
 
@@ -42,10 +46,10 @@ const dragging = ref(false)
 const resizing = ref(false)
 
 const itemStyle = computed(() => ({
-  left: `${currentX.value}%`,
-  top: `${currentY.value}%`,
-  width: `${currentW.value}%`,
-  height: `${currentH.value}%`,
+  left: `${currentX.value}px`,
+  top: `${currentY.value}px`,
+  width: `${currentW.value}px`,
+  height: `${currentH.value}px`,
 }))
 
 function clampW(val: number) {
@@ -65,15 +69,16 @@ function onDragStart(e: MouseEvent) {
   const startY = e.clientY
   const origX = currentX.value
   const origY = currentY.value
-  const container = (e.currentTarget as HTMLElement).closest('.layout') as HTMLElement
+  const container = (e.currentTarget as HTMLElement).closest('.vlab-layout') as HTMLElement
   const containerWidth = container?.clientWidth ?? 1
 
   function onMouseMove(ev: MouseEvent) {
-    const dx = ((ev.clientX - startX) / containerWidth) * 100
-    const dy = ((ev.clientY - startY) / containerWidth) * 100
+    const dx = props.dragAxis !== 'y' ? ev.clientX - startX : 0
+    const dy = props.dragAxis !== 'x' ? ev.clientY - startY : 0
+    const containerHeight = container?.clientHeight ?? 1
 
-    currentX.value = Math.max(0, Math.min(100 - currentW.value, origX + dx))
-    currentY.value = Math.max(0, Math.min(100 - currentH.value, origY + dy))
+    currentX.value = Math.max(0, Math.min(containerWidth - currentW.value, origX + dx))
+    currentY.value = Math.max(0, Math.min(containerHeight - currentH.value, origY + dy))
 
     emit('move', currentX.value, currentY.value)
   }
@@ -99,12 +104,12 @@ function onResizeStart(e: MouseEvent) {
   const startY = e.clientY
   const origW = currentW.value
   const origH = currentH.value
-  const container = (e.currentTarget as HTMLElement).closest('.layout') as HTMLElement
+  const container = (e.currentTarget as HTMLElement).closest('.vlab-layout') as HTMLElement
   const containerWidth = container?.clientWidth ?? 1
 
   function onMouseMove(ev: MouseEvent) {
-    const dw = ((ev.clientX - startX) / containerWidth) * 100
-    const dh = ((ev.clientY - startY) / containerWidth) * 100
+    const dw = props.resizeAxis !== 'y' ? ev.clientX - startX : 0
+    const dh = props.resizeAxis !== 'x' ? ev.clientY - startY : 0
 
     currentW.value = clampW(origW + dw)
     currentH.value = clampH(origH + dh)
@@ -126,62 +131,62 @@ function onResizeStart(e: MouseEvent) {
 
 <template>
   <div
-    class="layout-item"
+    class="vlab-layout-item"
     :class="{
-      'layout-item--static': static,
-      'layout-item--dragging': dragging,
-      'layout-item--resizing': resizing,
+      'vlab-layout-item--static': static,
+      'vlab-layout-item--dragging': dragging,
+      'vlab-layout-item--resizing': resizing,
     }"
     :style="itemStyle"
     @mousedown="onDragStart"
   >
     <div
       v-if="draggable && !static"
-      class="layout-item__drag-handle"
+      class="vlab-layout-item__drag-handle"
     />
-    <div class="layout-item__content">
+    <div class="vlab-layout-item__content">
       <slot />
     </div>
     <div
       v-if="resizable && !static"
-      class="layout-item__resize-handle"
+      class="vlab-layout-item__resize-handle"
       @mousedown="onResizeStart"
     />
   </div>
 </template>
 
-<style scoped>
-.layout-item {
+<style>
+.vlab-layout-item {
   position: absolute;
   box-sizing: border-box;
   border: 1px solid transparent;
   transition: box-shadow 0.15s;
 }
 
-.layout-item:not(.layout-item--static):hover {
+.vlab-layout-item:not(.vlab-layout-item--static):hover {
   border-color: #1677ff;
 }
 
-.layout-item--dragging {
+.vlab-layout-item--dragging {
   opacity: 0.85;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   z-index: 2;
   border-color: #1677ff;
 }
 
-.layout-item--resizing {
+.vlab-layout-item--resizing {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   z-index: 2;
   border-color: #1677ff;
 }
 
-.layout-item__content {
+.vlab-layout-item__content {
   width: 100%;
   height: 100%;
   overflow: hidden;
 }
 
-.layout-item__drag-handle {
+.vlab-layout-item__drag-handle {
   position: absolute;
   top: 4px;
   left: 50%;
@@ -196,16 +201,16 @@ function onResizeStart(e: MouseEvent) {
   cursor: grab;
 }
 
-.layout-item:hover .layout-item__drag-handle {
+.vlab-layout-item:hover .vlab-layout-item__drag-handle {
   opacity: 0.6;
 }
 
-.layout-item--dragging .layout-item__drag-handle {
+.vlab-layout-item--dragging .vlab-layout-item__drag-handle {
   opacity: 0.8;
   cursor: grabbing;
 }
 
-.layout-item__resize-handle {
+.vlab-layout-item__resize-handle {
   position: absolute;
   right: 3px;
   bottom: 3px;
@@ -219,7 +224,7 @@ function onResizeStart(e: MouseEvent) {
   border-radius: 0 0 2px 0;
 }
 
-.layout-item:hover .layout-item__resize-handle {
+.vlab-layout-item:hover .vlab-layout-item__resize-handle {
   opacity: 0.8;
 }
 </style>
