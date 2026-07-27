@@ -3,22 +3,21 @@ __This is a learning-practice Vue component libray, Not for production.__
 ## install
 
 ```shell
-npm install XXX --save
+npm install vlab --save
 # or 
-pnpm install XXX
+pnpm install vlab
 # or 
-yarn add XXX
+yarn add vlab
 # or 
-bun add XXX
+bun add vlab
 ```
 
 ## Basic usage
 
 ```vue
 <script setup lang="ts">
-import 'XXX/style.css'
-import { TheButton } from 'XXX/Components'
-import { useCounter } from 'XXX/Composables'
+import 'vlab/style.css'
+import { TheButton, useCounter } from 'vlab'
 
 const { count, inc, dec } = useCounter(0)
 
