@@ -155,27 +155,28 @@ function onResizeStart(e: MouseEvent) {
   </div>
 </template>
 
-<style lang="less">
+<style>
 .vlab-layout-item {
   position: absolute;
   box-sizing: border-box;
   transition: box-shadow 0.15s;
 
-  .layout-info {
-    visibility: hidden;
-    font-size: 12px;
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    right: -35px;
-    top: -20px;
-    text-wrap: nowrap;
-    z-index: 99;
-  }
+}
 
-  &:hover .layout-info {
-    visibility: visible;
-  }
+.vlab-layout-item .layout-info {
+  visibility: hidden;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  position: absolute;
+  right: -35px;
+  top: -20px;
+  text-wrap: nowrap;
+  z-index: 99;
+}
+
+.vlab-layout-item:hover .layout-info {
+  visibility: visible;
 }
 
 .vlab-layout-item:not(.vlab-layout-item--static):hover {
