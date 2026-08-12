@@ -1,6 +1,6 @@
-import { resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 import vue from '@vitejs/plugin-vue'
+import { resolve } from 'node:path'
 
 export default defineConfig({
   plugins: [vue()],
@@ -16,11 +16,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
       include: ['src/**/*.{ts,vue}'],
-      exclude: [
-        'src/**/index.ts',
-        'src/**/*.d.ts',
-        'src/**/__tests__/**',
-      ],
+      exclude: ['src/**/index.ts', 'src/**/*.d.ts', 'src/**/__tests__/**'],
     },
   },
 })

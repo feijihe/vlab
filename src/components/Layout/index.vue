@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import type { CSSProperties } from 'vue'
-import { computed, provide } from 'vue'
+import type { CSSProperties } from "vue"
+import { computed, provide } from "vue"
 
 const props = withDefaults(
   defineProps<{
@@ -22,7 +22,7 @@ const emit = defineEmits<{
   dropDragOver: [item: any, x: number, y: number]
 }>()
 
-provide('layoutEmit', emit)
+provide("layoutEmit", emit)
 
 const containerStyle = computed(() => {
   if (props.width) {

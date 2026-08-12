@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { useCounter } from "@/composables/useCounter/useCounter";
+import { useCounter } from '@/composables/useCounter/useCounter'
 
 const props = defineProps<{
-  initial?: number;
-}>();
+  initial?: number
+}>()
 
-const { count, inc, dec } = useCounter(props.initial ?? 0);
+const { count, inc, dec } = useCounter(props.initial ?? 0)
 </script>
 
 <template>

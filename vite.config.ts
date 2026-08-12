@@ -1,7 +1,7 @@
-import { resolve } from 'node:path'
-import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
+import vue from '@vitejs/plugin-vue'
 import dts from 'vite-plugin-dts'
+import { resolve } from 'node:path'
 
 export default defineConfig({
   plugins: [
@@ -24,7 +24,7 @@ export default defineConfig({
       entry: resolve(__dirname, 'src/index.ts'),
       name: 'cmFront',
       formats: ['es', 'umd'],
-      fileName: (format) => `vlab.${format === 'umd' ? 'umd.cjs' : 'js'}`,
+      fileName: format => `vlab.${format === 'umd' ? 'umd.cjs' : 'js'}`,
     },
     rollupOptions: {
       external: ['vue'],

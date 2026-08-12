@@ -1,12 +1,12 @@
 <script setup lang="ts">
 defineProps<{
-  variant?: "primary" | "secondary" | "danger";
-  disabled?: boolean;
-}>();
+  variant?: 'primary' | 'secondary' | 'danger'
+  disabled?: boolean
+}>()
 
 defineEmits<{
-  click: [event: MouseEvent];
-}>();
+  click: [event: MouseEvent]
+}>()
 </script>
 
 <template>
