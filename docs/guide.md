@@ -4,9 +4,9 @@
 
 ```vue
 <script setup lang="ts">
-import 'vlab/style.css'
-import { TheButton } from 'vlab/Components'
-import { useCounter } from 'vlab/Composables'
+import 'vlabkit/style.css'
+import { TheButton } from 'vlabkit/Components'
+import { useCounter } from 'vlabkit/Composables'
 
 const { count, inc, dec } = useCounter(0)
 </script>

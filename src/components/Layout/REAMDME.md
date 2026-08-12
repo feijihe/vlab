@@ -2,7 +2,7 @@
 
 ```vue
 <script setup>
-import { Layout, LayoutItem } from 'vlab';
+import { Layout, LayoutItem } from 'vlabkit';
 </script>
 
 <template>

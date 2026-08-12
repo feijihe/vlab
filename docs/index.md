@@ -5,11 +5,11 @@ Vue 3 组件库与组合式函数。
 ## 安装
 
 ```shell
-npm install vlab --save
+npm install vlabkit --save
 # or
-pnpm install vlab
+pnpm install vlabkit
 # or
-yarn add vlab
+yarn add vlabkit
 # or
-bun add vlab
+bun add vlabkit
 ```

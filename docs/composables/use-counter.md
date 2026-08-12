@@ -5,7 +5,7 @@
 ## 用法
 
 ```ts
-import { useCounter } from 'vlab/Composables'
+import { useCounter } from 'vlabkit/Composables'
 
 const { count, inc, dec } = useCounter(0)
 ```
