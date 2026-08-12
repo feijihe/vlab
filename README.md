@@ -26,10 +26,9 @@ const { count, inc, dec } = useCounter(0)
 <template>
   <div>
       {{ count }}
-      <button @click="dec">-</button>
-      <button @click="inc">+</button>
+      <TheButton @click="dec">-</TheButton>
+      <TheButton type="primary" @click="inc">+</TheButton>
   </div>
-  <TheButton>按钮</TheButton>
 </template>
 
 ```
