@@ -1,0 +1,8 @@
+{
+  "eslint.enable": false,
+  "prettier.enable": false,
+
+  "editor.codeActionsOnSave": {
+    "source.format.oxc": "always"
+  }
+}
