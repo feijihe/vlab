@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import type { CSSProperties } from 'vue'
 import { computed, provide } from 'vue'
 
 const props = withDefaults(
   defineProps<{
     width?: number
+    style?: CSSProperties
   }>(),
   {
     width: 0,
@@ -11,7 +13,6 @@ const props = withDefaults(
 )
 
 const emit = defineEmits<{
-  layoutChange: []
   dragStart: [item: any]
   dragEnd: [item: any]
   drag: [item: any, x: number, y: number]
@@ -21,7 +22,6 @@ const emit = defineEmits<{
   dropDragOver: [item: any, x: number, y: number]
 }>()
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 provide('layoutEmit', emit)
 
 const containerStyle = computed(() => {
@@ -33,13 +33,14 @@ const containerStyle = computed(() => {
 </script>
 
 <template>
-  <div class="vlab-layout" :style="containerStyle">
+  <div class="vlab-layout" :style="{ ...style, ...containerStyle }">
     <slot />
   </div>
 </template>
 
 <style>
 .vlab-layout {
+  overflow: hidden;
   position: relative;
   width: 100%;
   min-height: 100px;

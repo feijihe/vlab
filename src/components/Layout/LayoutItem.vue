@@ -11,6 +11,7 @@ const props = withDefaults(
     h: number
     x: number
     y: number
+    showLayout?: boolean
     static?: boolean
     draggable?: boolean
     resizable?: boolean
@@ -22,6 +23,7 @@ const props = withDefaults(
     minH: 0,
     maxW: Infinity,
     maxH: Infinity,
+    showLayout: false,
     static: false,
     draggable: true,
     resizable: true,
@@ -61,7 +63,8 @@ function clampH(val: number) {
 }
 
 function onDragStart(e: MouseEvent) {
-  if (props.static || !props.draggable) return
+  if (props.static || !props.draggable)
+    return
   e.preventDefault()
   dragging.value = true
 
@@ -95,7 +98,8 @@ function onDragStart(e: MouseEvent) {
 }
 
 function onResizeStart(e: MouseEvent) {
-  if (props.static || !props.resizable) return
+  if (props.static || !props.resizable)
+    return
   e.stopPropagation()
   e.preventDefault()
   resizing.value = true
@@ -104,8 +108,8 @@ function onResizeStart(e: MouseEvent) {
   const startY = e.clientY
   const origW = currentW.value
   const origH = currentH.value
-  const container = (e.currentTarget as HTMLElement).closest('.vlab-layout') as HTMLElement
-  const containerWidth = container?.clientWidth ?? 1
+  // const container = (e.currentTarget as HTMLElement).closest('.vlab-layout') as HTMLElement
+  // const containerWidth = container?.clientWidth ?? 1
 
   function onMouseMove(ev: MouseEvent) {
     const dw = props.resizeAxis !== 'y' ? ev.clientX - startX : 0
@@ -131,36 +135,47 @@ function onResizeStart(e: MouseEvent) {
 
 <template>
   <div
-    class="vlab-layout-item"
-    :class="{
+    class="vlab-layout-item" :class="{
       'vlab-layout-item--static': static,
       'vlab-layout-item--dragging': dragging,
       'vlab-layout-item--resizing': resizing,
-    }"
-    :style="itemStyle"
-    @mousedown="onDragStart"
+    }" :style="itemStyle" @mousedown="onDragStart"
   >
-    <div
-      v-if="draggable && !static"
-      class="vlab-layout-item__drag-handle"
-    />
+    <div v-if="draggable && !static" class="vlab-layout-item__drag-handle" />
+    <div v-if="showLayout" class="layout-info">
+      <span>x: {{ currentX }}</span>
+      <span>y: {{ currentY }}</span>
+      <span>w: {{ currentW }}</span>
+      <span>h: {{ currentH }}</span>
+    </div>
     <div class="vlab-layout-item__content">
       <slot />
     </div>
-    <div
-      v-if="resizable && !static"
-      class="vlab-layout-item__resize-handle"
-      @mousedown="onResizeStart"
-    />
+    <div v-if="resizable && !static" class="vlab-layout-item__resize-handle" @mousedown="onResizeStart" />
   </div>
 </template>
 
-<style>
+<style lang="less">
 .vlab-layout-item {
   position: absolute;
   box-sizing: border-box;
-  border: 1px solid transparent;
   transition: box-shadow 0.15s;
+
+  .layout-info {
+    visibility: hidden;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    right: -35px;
+    top: -20px;
+    text-wrap: nowrap;
+    z-index: 99;
+  }
+
+  &:hover .layout-info {
+    visibility: visible;
+  }
 }
 
 .vlab-layout-item:not(.vlab-layout-item--static):hover {
@@ -188,12 +203,12 @@ function onResizeStart(e: MouseEvent) {
 
 .vlab-layout-item__drag-handle {
   position: absolute;
-  top: 4px;
+  top: 2px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 1;
   width: 36px;
-  height: 6px;
+  height: 3px;
   border-radius: 3px;
   background: #1677ff;
   opacity: 0;
@@ -215,8 +230,8 @@ function onResizeStart(e: MouseEvent) {
   right: 3px;
   bottom: 3px;
   z-index: 1;
-  width: 14px;
-  height: 14px;
+  width: 10px;
+  height: 10px;
   cursor: nwse-resize;
   opacity: 0;
   transition: opacity 0.15s;
